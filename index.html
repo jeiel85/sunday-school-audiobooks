@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102957">
+  <meta name="description" content="그림과 목소리로 만나는 주일학교 성경 이야기. 본문과 주제로 찾아 가족과 함께 들어 보세요.">
+  <title>말씀 그림책 · 주일학교 오디오 그림책</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="banner">
+      <div class="brand">
+        <p>주일학교 오디오 그림책</p>
+        <h1><a href="#library"><span>말씀</span> 그림책</a></h1>
+        <p>온 가족이 함께 듣는 성경 이야기</p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="shelf" aria-labelledby="shelf-name">
+      <div class="bar">
+        <h2 id="shelf-name">그림책 책장 <span id="count"></span></h2>
+        <label class="search">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="제목, 성경 본문, 주제 검색" placeholder="제목, 성경 본문, 주제 검색">
+        </label>
+      </div>
+      <div id="grid"></div>
+      <p id="empty" hidden>찾는 이야기가 없어요. 다른 낱말로 찾아보세요.</p>
+    </section>
+    <section id="reader" hidden>
+      <a class="back" href="#library">← 책장으로</a>
+      <h2 tabindex="-1"></h2>
+      <p class="details"></p>
+      <video controls playsinline preload="metadata" aria-label="그림책 영상"></video>
+      <div class="links">
+        <a id="listen">소리만 듣기</a>
+        <a id="book">한 장씩 넘겨 보기</a>
+        <a id="download" download>영상 저장</a>
+      </div>
+    </section>
+    <p id="status" role="status">그림책을 불러오는 중이에요.</p>
+    <noscript>그림책 목록을 보려면 자바스크립트를 켜 주세요.</noscript>
+  </main>
+  <template id="card">
+    <a class="card">
+      <div class="art"><img alt=""><span class="time"></span></div>
+      <div class="text">
+        <p class="passage"></p>
+        <h3></h3>
+        <p class="topic"></p>
+        <p class="question"></p>
+        <span class="action">▶　그림책 보기</span>
+      </div>
+    </a>
+  </template>
+</body>
+</html>
