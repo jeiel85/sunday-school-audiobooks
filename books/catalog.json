@@ -89,5 +89,18 @@
     "interactive": true,
     "script": true,
     "slides": "pptx"
+  },
+  {
+    "id": "david-chosen",
+    "title": "다윗을 왕으로 택하심",
+    "passage": "사무엘상 16장 1–13절",
+    "topic": "하나님은 중심을 보세요 · 하나님을 사랑하는 마음",
+    "question": "하나님이 내 마음속을 보신다면, 어떤 마음을 보여 드리고 싶나요?",
+    "tags": ["마음", "순종", "사랑", "다윗", "사무엘"],
+    "seconds": 268,
+    "audio": true,
+    "interactive": true,
+    "script": true,
+    "slides": "pptx"
   }
 ]
