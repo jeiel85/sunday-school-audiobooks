@@ -17,7 +17,7 @@ const expected = new Set([
 const books = JSON.parse(staged('books/catalog.json'))
 assert(Array.isArray(books) && books.length > 0)
 const { place } = await import('data:text/javascript,' + encodeURIComponent(staged('src/catalog.js')))
-const allowed = ['id', 'title', 'passage', 'topic', 'question', 'tags', 'seconds', 'audio', 'interactive', 'script', 'slides']
+const allowed = ['id', 'title', 'passage', 'topic', 'question', 'tags', 'seconds', 'audio', 'interactive', 'script', 'slides', 'remade']
 const seen = new Set()
 for (const b of books) {
   assert(Object.keys(b).every(key => allowed.includes(key)), '목록에 공개용이 아닌 필드가 있습니다.')
@@ -29,7 +29,7 @@ for (const b of books) {
     b.tags.every(t => typeof t === 'string' && t && t === t.trim() && !t.includes('#')), b.id + ' 태그 오류')
   assert(Number.isInteger(b.seconds) && b.seconds > 0)
   assert(b.question === undefined || typeof b.question === 'string')
-  for (const flag of ['audio', 'interactive', 'script']) assert(b[flag] === undefined || typeof b[flag] === 'boolean')
+  for (const flag of ['audio', 'interactive', 'script', 'remade']) assert(b[flag] === undefined || typeof b[flag] === 'boolean')
   assert([undefined, 'pptx', 'html'].includes(b.slides), b.id + ' 슬라이드 형식 오류')
   const dir = 'books/' + b.id + '/'
   for (const file of ['cover.jpg', 'story.mp4']) expected.add(dir + file)
