@@ -141,5 +141,18 @@
     "interactive": true,
     "script": true,
     "slides": "pptx"
+  },
+  {
+    "id": "noah",
+    "title": "노아의 방주 이야기",
+    "passage": "창세기 6–9장",
+    "topic": "순종 · 하나님의 말씀을 믿고 따라요",
+    "question": "무지개를 볼 때, 하나님이 하신 어떤 약속을 기억하면 좋을까요?",
+    "tags": ["순종", "약속", "심판", "믿음", "노아"],
+    "seconds": 280,
+    "audio": true,
+    "interactive": true,
+    "script": true,
+    "slides": "pptx"
   }
 ]
