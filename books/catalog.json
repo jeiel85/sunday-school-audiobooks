@@ -128,5 +128,18 @@
     "interactive": true,
     "script": true,
     "slides": "pptx"
+  },
+  {
+    "id": "isaac",
+    "title": "아브라함의 시험, 여호와 이레",
+    "passage": "창세기 22장 1–14절",
+    "topic": "순종 · 하나님을 1등으로 사랑해요",
+    "question": "하나님이 주신 소중한 선물보다, 하나님을 더 사랑하려면 어떻게 해야 할까요?",
+    "tags": ["순종", "믿음", "사랑", "아브라함", "이삭"],
+    "seconds": 238,
+    "audio": true,
+    "interactive": true,
+    "script": true,
+    "slides": "pptx"
   }
 ]
