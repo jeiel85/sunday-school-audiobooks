@@ -102,5 +102,18 @@
     "interactive": true,
     "script": true,
     "slides": "pptx"
+  },
+  {
+    "id": "jephthah",
+    "title": "입다 사사 이야기",
+    "passage": "사사기 11–12장",
+    "topic": "기도 · 생각 없이 약속하지 말고 솔직하게 기도해요",
+    "question": "하나님께 무언가를 약속하기 전에, 무엇을 먼저 생각하면 좋을까요?",
+    "tags": ["기도", "정직", "사랑", "사사", "입다"],
+    "seconds": 246,
+    "audio": true,
+    "interactive": true,
+    "script": false,
+    "slides": "pptx"
   }
 ]

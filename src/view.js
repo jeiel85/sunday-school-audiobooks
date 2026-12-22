@@ -90,6 +90,8 @@ export function display(book) {
     slides.textContent = '슬라이드 저장 (PPT)'
   }
   $('#materials').hidden = !book.script && !book.slides
+  const parts = [book.script && '대본', book.slides && '화면'].filter(Boolean).join('과 ')
+  $('#materials p').textContent = '실제 설교에서 쓴 ' + parts + '이에요.'
   $('#reader h2').focus({preventScroll: true})
   window.scrollTo(0, 0)
 }
