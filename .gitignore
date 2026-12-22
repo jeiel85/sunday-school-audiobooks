@@ -23,6 +23,9 @@
 !/books/*/story.mp4
 !/books/*/story.mp3
 !/books/*/story.html
+!/books/*/script.docx
+!/books/*/slides.pptx
+!/books/*/slides.html
 .local/
 .env*
 node_modules/

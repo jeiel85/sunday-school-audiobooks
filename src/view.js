@@ -1,5 +1,7 @@
 const $ = selector => document.querySelector(selector)
 export const input = $('input')
+export const field = $('#field')
+export const order = $('#sort')
 const video = $('video')
 const title = document.title
 
@@ -7,18 +9,34 @@ export function status(message) {
   $('#status').textContent = message
 }
 
+function tags(list, book) {
+  list.replaceChildren(...book.tags.map(tag => {
+    const link = document.createElement('a')
+    link.href = '#tag/' + encodeURIComponent(tag)
+    link.textContent = '#' + tag
+    const item = document.createElement('li')
+    item.append(link)
+    return item
+  }))
+}
+
+export function focusShelf() {
+  $('#shelf-name').focus()
+}
+
 export function cards(books) {
   const items = books.map(b => {
     const card = $('#card').content.firstElementChild.cloneNode(true)
     const fill = (selector, value) => card.querySelector(selector).textContent = value
-    card.href = '#book/' + b.id
+    card.querySelector('h3 a').href = '#book/' + b.id
     const image = card.querySelector('img')
     image.src = './books/' + b.id + '/cover.jpg'
     image.loading = 'lazy'
-    fill('h3', b.title)
+    fill('h3 a', b.title)
     fill('.passage', b.passage)
     fill('.topic', b.topic)
     fill('.question', b.question ?? '')
+    tags(card.querySelector('.tags'), b)
     fill('.time', Math.floor(b.seconds / 60) + ':' + String(b.seconds % 60).padStart(2, '0'))
     return card
   })
@@ -53,6 +71,25 @@ export function display(book) {
   $('#book').hidden = !book.interactive
   $('#book').href = path + 'story.html'
   $('#download').href = video.src
+  tags($('#reader .tags'), book)
+  const save = (link, file, name) => {
+    link.href = path + file
+    link.download = book.title + ' ' + name
+  }
+  $('#script').hidden = !book.script
+  if (book.script) save($('#script'), 'script.docx', '설교 스크립트.docx')
+  const slides = $('#slides')
+  slides.hidden = !book.slides
+  // HTML 슬라이드는 휴대폰에서 저장해도 열기 어려워 바로 엽니다.
+  if (book.slides === 'html') {
+    slides.removeAttribute('download')
+    slides.href = path + 'slides.html'
+    slides.textContent = '슬라이드 열기'
+  } else if (book.slides) {
+    save(slides, 'slides.pptx', '설교 슬라이드.pptx')
+    slides.textContent = '슬라이드 저장 (PPT)'
+  }
+  $('#materials').hidden = !book.script && !book.slides
   $('#reader h2').focus({preventScroll: true})
   window.scrollTo(0, 0)
 }

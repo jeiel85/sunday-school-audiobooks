@@ -22,11 +22,28 @@
   <main>
     <section id="shelf" aria-labelledby="shelf-name">
       <div class="bar">
-        <h2 id="shelf-name">그림책 책장 <span id="count"></span></h2>
-        <label class="search">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" aria-label="제목, 성경 본문, 주제 검색" placeholder="제목, 성경 본문, 주제 검색">
-        </label>
+        <h2 id="shelf-name" tabindex="-1">그림책 책장 <span id="count" aria-live="polite"></span></h2>
+        <div class="tools">
+          <div class="search" role="search">
+            <select id="field" aria-label="검색 조건">
+              <option value="all">전체</option>
+              <option value="passage">성경</option>
+              <option value="topic">주제</option>
+              <option value="title">제목</option>
+              <option value="tags">태그</option>
+            </select>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" aria-label="검색할 낱말" placeholder="이야기 찾기">
+          </div>
+          <label class="sort">정렬
+            <select id="sort">
+              <option value="recent">최근 설교순</option>
+              <option value="passage">성경 순서</option>
+              <option value="topic">주제순</option>
+              <option value="title">제목순</option>
+            </select>
+          </label>
+        </div>
       </div>
       <div id="grid"></div>
       <p id="empty" hidden>찾는 이야기가 없어요. 다른 낱말로 찾아보세요.</p>
@@ -35,27 +52,37 @@
       <a class="back" href="#library">← 책장으로</a>
       <h2 tabindex="-1"></h2>
       <p class="details"></p>
+      <ul class="tags" aria-label="태그"></ul>
       <video controls playsinline preload="metadata" aria-label="그림책 영상"></video>
       <div class="links">
         <a id="listen">소리만 듣기</a>
         <a id="book">한 장씩 넘겨 보기</a>
         <a id="download" download>영상 저장</a>
       </div>
+      <div id="materials">
+        <h3>설교 자료</h3>
+        <p>실제 설교에서 쓴 대본과 화면이에요.</p>
+        <div class="links">
+          <a id="script" download>스크립트 저장</a>
+          <a id="slides"></a>
+        </div>
+      </div>
     </section>
     <p id="status" role="status">그림책을 불러오는 중이에요.</p>
     <noscript>그림책 목록을 보려면 자바스크립트를 켜 주세요.</noscript>
   </main>
   <template id="card">
-    <a class="card">
+    <article class="card">
       <div class="art"><img alt=""><span class="time"></span></div>
       <div class="text">
         <p class="passage"></p>
-        <h3></h3>
+        <h3><a></a></h3>
         <p class="topic"></p>
         <p class="question"></p>
-        <span class="action">▶　그림책 보기</span>
+        <ul class="tags" aria-label="태그"></ul>
+        <span class="action" aria-hidden="true">▶　그림책 보기</span>
       </div>
-    </a>
+    </article>
   </template>
 </body>
 </html>
