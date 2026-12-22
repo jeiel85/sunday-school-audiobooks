@@ -28,5 +28,25 @@
     "seconds": 322,
     "audio": true,
     "interactive": true
+  },
+  {
+    "id": "josiah",
+    "title": "하나님께 돌아온 요시야 왕",
+    "passage": "열왕기하 22–23장",
+    "topic": "하나님의 말씀 · 성경을 읽자, 믿자, 행하자",
+    "question": "요시야 왕은 하나님의 말씀을 듣고 왜 옷을 찢으며 마음 아파했을까요?",
+    "seconds": 245,
+    "audio": true,
+    "interactive": true
+  },
+  {
+    "id": "prophets",
+    "title": "하나님을 떠난 북이스라엘과 선지자들의 경고",
+    "passage": "열왕기하 17장 7–17절",
+    "topic": "회개 · 돌아오라고 부르시는 하나님의 사랑",
+    "question": "누가 내 잘못을 알려 줄 때, 나는 어떻게 듣고 있을까요?",
+    "seconds": 217,
+    "audio": true,
+    "interactive": true
   }
 ]
