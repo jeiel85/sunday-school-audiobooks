@@ -5,7 +5,7 @@
 ## 설교 추가 방법
 
 1. 영문 소문자와 숫자, 붙임표로 고유한 ID를 정합니다. <code>books/ID/</code> 폴더에 공개용 표지 <code>cover.jpg</code>와 영상 <code>story.mp4</code>를 넣습니다.
-2. 소리만 듣기가 필요하면 <code>story.mp3</code>를, 한 장씩 넘겨 보는 완성본이 있으면 <code>story.html</code>을 추가합니다. HTML은 별도 리소스 없이 열리는 신뢰할 수 있는 파일만 사용합니다.
+2. 소리만 듣기가 필요하면 <code>story.mp3</code>를, 한 장씩 넘겨 보는 완성본이 있으면 <code>story.html</code>을 추가합니다. HTML은 신뢰할 수 있는 파일만 사용하고, 용량을 줄이기 위해 소리를 안에 담지 않고 같은 폴더의 <code>story.mp3</code>를 재생합니다.
 3. 설교 자료는 원본이 아니라 공개용 복사본을 만들어 넣습니다. 스크립트는 <code>script.docx</code>, 슬라이드는 <code>slides.pptx</code>(HTML로 설교했다면 <code>slides.html</code>)입니다. 이름, 교회명, 교사용 메모, 발표자 노트, 편집 이력, 작성자와 그림의 메타데이터를 빼고, 파일은 100MB보다 작아야 합니다. 교회와 교단은 자료마다 적지 않고 첫 화면 아래의 만든 사람 소개(index.html)에서만 밝힙니다.
 4. [목록](books/catalog.json)의 첫 항목을 복사해 원하는 순서에 넣습니다. id, title, passage, topic, seconds는 각각 폴더명, 제목, 본문, 주제, 재생 시간(초)입니다. 목록은 최근 설교가 앞에 오게 둡니다. passage는 성경 순서로 정렬할 수 있도록 '열왕기상 18장'처럼 줄이지 않은 성경 이름과 장으로 시작합니다. tags에는 주제와 내용을 나타내는 낱말을 넣고, 같은 뜻은 이미 쓴 태그를 다시 씁니다. question은 아이와 나눌 질문입니다. audio와 interactive는 MP3와 HTML이 있을 때만 true로, script는 스크립트가 있을 때 true로, slides는 슬라이드 형식에 따라 "pptx"나 "html"로 지정합니다. 예전 설교의 주제와 흐름만 살려 대본과 화면을 새로 만들었다면 remade를 true로 지정합니다. 그러면 안내 문구가 실제로 쓴 자료가 아니라 새로 쓴 자료라고 바뀝니다.
 5. 프로젝트 루트에서 <code>python -m http.server 8000 --bind 127.0.0.1</code>을 실행하고 브라우저에서 로컬 서버의 8000번 포트를 열어 검색, 재생, 내려받기를 확인합니다.

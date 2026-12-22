@@ -34,6 +34,8 @@ for (const b of books) {
   const dir = 'books/' + b.id + '/'
   for (const file of ['cover.jpg', 'story.mp4']) expected.add(dir + file)
   if (b.audio) expected.add(dir + 'story.mp3')
+  // 넘겨 보기는 소리를 안에 담지 않고 옆의 story.mp3를 재생합니다.
+  assert(!b.interactive || b.audio, b.id + ' 넘겨 보기에는 story.mp3가 필요합니다.')
   if (b.interactive) expected.add(dir + 'story.html')
   if (b.script) expected.add(dir + 'script.docx')
   if (b.slides) expected.add(dir + 'slides.' + b.slides)
@@ -114,6 +116,9 @@ for (const name of names) {
     ? execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format_tags:stream_tags:chapter_tags',
         '-of', 'json', '-i', name], { encoding: 'utf8' })
     : content.toString('utf8')
+  if (name.endsWith('/story.html')) {
+    assert(text.includes('src="story.mp3"') && !text.includes('data:audio/'), name + ' 소리를 story.mp3로 분리하세요.')
+  }
   // 첫 화면의 만든 사람 소개에는 교회명을 밝힙니다. 사람 이름과 나머지 비공개 낱말은 그대로 검사합니다.
   inspect(name, name === 'index.html' ? text.replace(/[가-힣]+교회/g, '') : text)
   if (/^books\//.test(name) && !media && personal.test(text)) throw new Error(name + ' 파일에 이름, 교회명 또는 교사용 메모로 보이는 글이 있습니다.')
