@@ -115,5 +115,18 @@
     "interactive": true,
     "script": false,
     "slides": "pptx"
+  },
+  {
+    "id": "othniel",
+    "title": "하나님을 잊지 말아요",
+    "passage": "사사기 3장 7–11절",
+    "topic": "회개 · 힘들 때 하나님께 돌아가요",
+    "question": "하나님을 잊고 지낸 날에는, 어떻게 다시 하나님께 돌아갈 수 있을까요?",
+    "tags": ["회개", "감사", "기도", "우상", "사사", "옷니엘"],
+    "seconds": 216,
+    "audio": true,
+    "interactive": true,
+    "script": true,
+    "slides": "pptx"
   }
 ]
