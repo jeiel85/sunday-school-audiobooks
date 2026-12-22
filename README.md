@@ -7,7 +7,7 @@
 1. 영문 소문자와 숫자, 붙임표로 고유한 ID를 정합니다. <code>books/ID/</code> 폴더에 공개용 표지 <code>cover.jpg</code>와 영상 <code>story.mp4</code>를 넣습니다.
 2. 소리만 듣기가 필요하면 <code>story.mp3</code>를, 한 장씩 넘겨 보는 완성본이 있으면 <code>story.html</code>을 추가합니다. HTML은 별도 리소스 없이 열리는 신뢰할 수 있는 파일만 사용합니다.
 3. 설교 자료는 원본이 아니라 공개용 복사본을 만들어 넣습니다. 스크립트는 <code>script.docx</code>, 슬라이드는 <code>slides.pptx</code>(HTML로 설교했다면 <code>slides.html</code>)입니다. 이름, 교회명, 교사용 메모, 발표자 노트, 편집 이력, 작성자와 그림의 메타데이터를 빼고, 파일은 100MB보다 작아야 합니다. 교회와 교단은 자료마다 적지 않고 첫 화면 아래의 만든 사람 소개(index.html)에서만 밝힙니다.
-4. [목록](books/catalog.json)의 첫 항목을 복사해 원하는 순서에 넣습니다. id, title, passage, topic, seconds는 각각 폴더명, 제목, 본문, 주제, 재생 시간(초)입니다. 목록은 최근 설교가 앞에 오게 둡니다. passage는 성경 순서로 정렬할 수 있도록 '열왕기상 18장'처럼 줄이지 않은 성경 이름과 장으로 시작합니다. tags에는 주제와 내용을 나타내는 낱말을 넣고, 같은 뜻은 이미 쓴 태그를 다시 씁니다. question은 아이와 나눌 질문입니다. audio와 interactive는 MP3와 HTML이 있을 때만 true로, script는 스크립트가 있을 때 true로, slides는 슬라이드 형식에 따라 "pptx"나 "html"로 지정합니다.
+4. [목록](books/catalog.json)의 첫 항목을 복사해 원하는 순서에 넣습니다. id, title, passage, topic, seconds는 각각 폴더명, 제목, 본문, 주제, 재생 시간(초)입니다. 목록은 최근 설교가 앞에 오게 둡니다. passage는 성경 순서로 정렬할 수 있도록 '열왕기상 18장'처럼 줄이지 않은 성경 이름과 장으로 시작합니다. tags에는 주제와 내용을 나타내는 낱말을 넣고, 같은 뜻은 이미 쓴 태그를 다시 씁니다. question은 아이와 나눌 질문입니다. audio와 interactive는 MP3와 HTML이 있을 때만 true로, script는 스크립트가 있을 때 true로, slides는 슬라이드 형식에 따라 "pptx"나 "html"로 지정합니다. 예전 설교의 주제와 흐름만 살려 대본과 화면을 새로 만들었다면 remade를 true로 지정합니다. 그러면 안내 문구가 실제로 쓴 자료가 아니라 새로 쓴 자료라고 바뀝니다.
 5. 프로젝트 루트에서 <code>python -m http.server 8000 --bind 127.0.0.1</code>을 실행하고 브라우저에서 로컬 서버의 8000번 포트를 열어 검색, 재생, 내려받기를 확인합니다.
 6. 공개할 파일만 지정해 스테이징한 뒤 <code>node scripts/check-public.mjs</code>를 실행합니다. 검사에는 Node.js와 FFmpeg의 ffprobe가 필요합니다. 파일 이름과 목록, MP3·MP4의 메타데이터, 일부 로컬 경로와 인증정보 패턴을 검사하고, docx와 pptx는 압축을 풀어 노트·편집 이력·작성자·그림 메타데이터·교사용 메모까지 봅니다. 확인할 이름이나 교회명은 git에서 제외되는 <code>.local/private-words.txt</code>에 한 줄에 하나씩 적으면 함께 검사합니다. 그림 속 글자와 음성·자막 내용의 개인정보, 공개 권한은 별도로 눈으로 확인합니다. 원본 파일과 개인 환경 설정은 올리지 않습니다.
 
@@ -20,4 +20,4 @@
 - 컨트롤러인 src/app.js가 주소와 검색·정렬 조건에 따라 표시할 내용을 결정합니다.
 - GitHub Pages가 main 브랜치의 루트를 게시합니다. <code>#book/ID</code> 주소로 각 그림책을, <code>#tag/태그</code> 주소로 그 태그가 달린 책장을, <code>#about</code> 주소로 만든 사람 소개를 바로 열 수 있습니다.
 
-동화 낭독에는 한국어 합성 음성을 사용했습니다.
+동화 낭독에는 한국어 합성 음성을 사용했습니다. remade로 표시한 그림책의 그림은 AI로 새로 만들었고, 성경 말씀은 개역한글판에서 인용했습니다.

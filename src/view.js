@@ -95,7 +95,9 @@ export function display(book) {
   }
   $('#materials').hidden = !book.script && !book.slides
   const parts = [book.script && '대본', book.slides && '화면'].filter(Boolean).join('과 ')
-  $('#materials p span').textContent = '실제로 설교할 때 쓴 ' + parts + '이에요.'
+  $('#materials p span').textContent = book.remade
+    ? '전한 설교를 바탕으로 새로 쓴 ' + parts + '이에요. 그림은 AI로 새로 만들었어요.'
+    : '실제로 설교할 때 쓴 ' + parts + '이에요.'
   $('#reader h2').focus({preventScroll: true})
   window.scrollTo(0, 0)
 }
