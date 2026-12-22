@@ -24,6 +24,10 @@ export function focusShelf() {
   $('#shelf-name').focus()
 }
 
+export function focusAbout() {
+  $('#about-name').focus()
+}
+
 export function cards(books) {
   const items = books.map(b => {
     const card = $('#card').content.firstElementChild.cloneNode(true)
@@ -91,7 +95,7 @@ export function display(book) {
   }
   $('#materials').hidden = !book.script && !book.slides
   const parts = [book.script && '대본', book.slides && '화면'].filter(Boolean).join('과 ')
-  $('#materials p').textContent = '실제 설교에서 쓴 ' + parts + '이에요.'
+  $('#materials p span').textContent = '실제로 설교할 때 쓴 ' + parts + '이에요.'
   $('#reader h2').focus({preventScroll: true})
   window.scrollTo(0, 0)
 }

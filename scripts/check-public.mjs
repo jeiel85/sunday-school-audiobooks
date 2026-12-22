@@ -114,7 +114,8 @@ for (const name of names) {
     ? execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format_tags:stream_tags:chapter_tags',
         '-of', 'json', '-i', name], { encoding: 'utf8' })
     : content.toString('utf8')
-  inspect(name, text)
+  // 첫 화면의 만든 사람 소개에는 교회명을 밝힙니다. 사람 이름과 나머지 비공개 낱말은 그대로 검사합니다.
+  inspect(name, name === 'index.html' ? text.replace(/[가-힣]+교회/g, '') : text)
   if (/^books\//.test(name) && !media && personal.test(text)) throw new Error(name + ' 파일에 이름, 교회명 또는 교사용 메모로 보이는 글이 있습니다.')
 }
 console.log('공개 목록과 경로 점검 완료', books.length, '편', names.length, '개 파일,', privateWords.length ? '비공개 낱말 ' + privateWords.length + '개 검사' : '비공개 낱말 목록 없음')

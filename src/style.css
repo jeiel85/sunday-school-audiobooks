@@ -22,6 +22,7 @@ header { background: var(--sky); color: var(--paper); overflow: hidden }
 .brand { display: grid; align-content: center; justify-items: start; height: clamp(295px,25vw,380px) }
 .brand p:first-child { font-size: .9rem; font-weight: bold; color: var(--gold); letter-spacing: .11em }
 .brand p:last-child { color: #e0ebff; margin-top: 14px; font-size: clamp(16px,1.55vw,21px) }
+.brand .maker { margin-top:10px; padding-block:6px; font-size:.95rem; color:var(--gold); text-decoration:underline; text-underline-offset:5px }
 h1 { position: relative; margin-top: 6px; font: 800 clamp(44px,4.6vw,72px)/1.35 var(--display); letter-spacing: -.065em }
 h1 span { color: var(--gold) }
 h1::after { position: absolute; content: "✦"; color: var(--gold); font-size: .44em; top: -.28em; right: -1em; text-shadow: .68em -.56em 0 #ffdb857a }
@@ -58,11 +59,19 @@ h3 { font-size: 1.38rem; margin: 6px 0 10px }
 .question { font-size: 1rem; color:var(--slate); margin: 10px 0 16px }
 .action,.links a { border-radius: 28px; background: var(--sky); color:var(--paper); padding:11px 21px; font-weight:bold; margin-top:auto }
 @media(hover:hover) { .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px #10295724 } .card:hover .action,.links a:hover { background: var(--blue) } .tags a:hover { background:#cfe0f3 } #materials .links a:hover { background:var(--blue); color:var(--paper) } }
+footer { background:var(--paper); border-top:1px solid #c4d4e5 }
+footer > div { width:min(1120px,90%); margin:auto; padding-block:40px 48px }
+footer h2 { outline:none; margin-bottom:12px }
+footer p { max-width:44em; margin-bottom:10px }
+dl { display:flex; flex-wrap:wrap; gap:14px 40px; margin:22px 0 0 }
+dt { color:var(--slate); font-size:.875rem }
+dd { margin:0; font-weight:bold }
 #empty,#status:not(:empty) { margin: 35px 0; text-align:center }
-.reading .banner::before,.reading .brand p { display:none }
+.reading .banner::before,.reading .brand p,.reading .maker { display:none }
 .reading .brand { height:64px }
 .reading h1 { margin:0; font-size:24px }
-.reading main { margin-top:20px; max-width:1000px }
+.reading main { margin-top:20px }
+.reading main,.reading footer > div { max-width:1000px }
 .back { color: var(--blue); display:inline-block; padding-block:8px; font-weight:bold }
 #reader h2, #shelf h2 { outline: none }
 #reader h2 { margin:8px 0 }

@@ -1,5 +1,5 @@
 import { catalog, search, sort } from './catalog.js'
-import { input, field, order, cards, display, status, focusShelf } from './view.js'
+import { input, field, order, cards, display, status, focusShelf, focusAbout } from './view.js'
 
 try {
   const books = await catalog()
@@ -19,6 +19,7 @@ try {
     else if (!book && last.startsWith('#tag/')) find('', 'all')
     display(book)
     if (tag) focusShelf()
+    if (hash === '#about') focusAbout()
     if (!book && hash.startsWith('#book/')) status('해당 그림책을 찾을 수 없어 책장을 열었어요.')
     last = hash
   }
